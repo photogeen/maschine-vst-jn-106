@@ -1,10 +1,14 @@
 # JN-106 for Maschine+
 
-**Six-voice polysynth** · CreativeCave · v0.1.0 · Linux x86-64 VST3
+**A six-voice Juno-60 and Juno-106 emulation for standalone Maschine+.** CreativeCave ported [sd88me’s JN-106 for MPC and Force](https://github.com/sd88me/mpc-vst-jn106) to Linux VST3 and arranged the controls across seven pages on the two Maschine+ displays.
 
-Switch between 60 and 106 models, layer chorus over strings and sequence patterns with the arpeggiator.
+The engine is [Ultramaster KR-106 by Karl LaRocca](https://github.com/kayrockscreenprinting/ultramaster_kr106). It models the IR3109 filter, BA662 amplifier and MN3009 bucket-brigade chorus. The 60 and 106 settings change how the envelope responds to the sliders. The 106 model also reproduces the discrete pitch updates of the original control electronics.
 
-[All instruments](https://github.com/photogeen/creativecave-plugins) · [Download with source](https://github.com/photogeen/maschine-vst-jn-106/archive/refs/heads/main.zip) · [Original by sd88me](https://github.com/sd88me/mpc-vst-jn106) · [Licence](LICENSE)
+All **256 factory patches** are built in. Touch an encoder to browse the original bank and slot numbers, play a chord on the pads and use the panel buttons to move between oscillator, filter, envelope and chorus. No external ROMs are required.
+
+CreativeCave v0.1.0 · NativeOS 2.4 · Maschine 3.7.3 · Linux x86-64 VST3
+
+[All instruments](https://github.com/photogeen/creativecave-plugins) · [Download with source](https://github.com/photogeen/maschine-vst-jn-106/archive/refs/heads/main.zip) · [Licence](LICENSE)
 
 ## Screens
 
@@ -21,10 +25,6 @@ Switch between 60 and 106 models, layer chorus over strings and sequence pattern
 
 ![JN-106 FILTER](screens/preview-3.png)
 
-**ENV**
-
-![JN-106 ENV](screens/preview-4.png)
-
 **LFO**
 
 ![JN-106 LFO](screens/preview-5.png)
@@ -37,23 +37,34 @@ Switch between 60 and 106 models, layer chorus over strings and sequence pattern
 
 ![JN-106 SYSTEM](screens/preview-7.png)
 
-**Picker selector**
-
-![JN-106 Picker selector](screens/preview-picker.png)
-
 **Plug-in browser**
 
 ![JN-106 browser](screens/overview.png)
 
 </details>
 
-These are rendered views of the Maschine+ port. The host draws the top button row and live value text.
+Rendered from the Maschine+ panel artwork. The host adds the top button row and live value text.
 
-On PLAY, touch encoder 1 to choose a bank and encoder 2 to scroll through patches. Hold SHIFT for finer selection. Try A11 Strings 1, lower the filter cutoff and compare chorus I and II on ENV.
+## Factory banks and patch selection
 
-## Presets
+![JN-106 bank and patch browser on Maschine+](screens/preview-picker.png)
 
-60 A, 60 B, 106 A and 106 B each contain 64 sounds with the original 11–88 slot notation. Changing bank keeps the slot number. A preset recalls the model and sound parameters. Volume, tuning, arpeggiator and performance controls stay in place. No ROMs are required.
+Touch encoder 1 on **PLAY** to choose a bank and encoder 2 to browse its 64 patches. Turn to scroll and hold **SHIFT** for finer selection. The two digits identify a group and a slot, each numbered 1–8.
+
+| Banks | Sounds | Model recalled |
+| --- | ---: | --- |
+| 60 A and 60 B | 128 | J60 |
+| 106 A and 106 B | 128 | J106 |
+
+Switching banks keeps the slot number. Loading a patch recalls its model and sound settings while preserving volume, tuning, arpeggiator and performance controls. To compare the two models with the same patch settings, change **Model** on SYSTEM.
+
+## What to listen for
+
+Start with **60 A · 11 Strings 1**. Hold a chord, open FILTER and turn encoder 2 down until the top end softens. On ENV, compare Chorus Off, I and II with the last three encoders. The chorus uses two modulated delay lines moving in opposite directions, which gives sustained chords their stereo movement.
+
+![JN-106 envelope, VCA mode and three chorus controls](screens/preview-4.png)
+
+For a rhythmic patch, turn on Hold on PLAY and switch to ARP. Choose a direction and range, then select Sync and a division to follow the project tempo. With Sync disabled, Rate sets the speed directly.
 
 ## Panel guide
 
